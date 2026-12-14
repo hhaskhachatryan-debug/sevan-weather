@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Եղանակ — Sevan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #e8eef7;
+      font-family: Arial, sans-serif;
+      padding: 15px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 25px;
+      padding: 25px;
+      color: white;
+      background: linear-gradient(150deg, #588cf3, #2b59c3);
+      box-shadow: 0 15px 30px rgba(43, 89, 195, 0.25);
+      transition: 0.3s;
+    }
+
+    .card.night {
+      background: linear-gradient(150deg, #1f2d52, #10172b);
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .city {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    #btn {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .main-weather {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .temp {
+      font-size: 52px;
+      font-weight: bold;
+    }
+
+    .desc {
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .feels {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    .icon {
+      font-size: 62px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 15px;
+      padding: 13px;
+    }
+
+    .box-title {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-bottom: 5px;
+    }
+
+    .box-val {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 400px) {
+      .details {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="top">
+      <div>
+        <div class="city">Sevan</div>
+        <div class="subtitle">Եղանակի տվյալներ</div>
+      </div>
+      <button id="btn">Ցերեկ</button>
+    </div>
+
+    <div class="main-weather">
+      <div>
+        <div class="temp" id="temp">-10°C</div>
+        <div class="desc" id="desc">Ցրված ամպեր</div>
+        <div class="feels" id="feels">Զգացվում է որպես -16°C</div>
+      </div>
+      <div class="icon" id="icon">☁️</div>
+    </div>
+
+    <div class="details">
+      <div class="box">
+        <div class="box-title">💧 Խոնավություն</div>
+        <div class="box-val" id="humidity">86%</div>
+      </div>
+      <div class="box">
+        <div class="box-title">💨 Քամու արագություն</div>
+        <div class="box-val" id="wind">3.13 մ/վ</div>
+      </div>
+      <div class="box">
+        <div class="box-title">🌡️ Ճնշում</div>
+        <div class="box-val" id="pressure">764.25 մմՍՍ</div>
+      </div>
+      <div class="box">
+        <div class="box-title">⛅ Ամպամածություն</div>
+        <div class="box-val" id="clouds">40%</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let card = document.getElementById("card");
+    let btn = document.getElementById("btn");
+    let temp = document.getElementById("temp");
+    let desc = document.getElementById("desc");
+    let feels = document.getElementById("feels");
+    let icon = document.getElementById("icon");
+    let humidity = document.getElementById("humidity");
+    let wind = document.getElementById("wind");
+    let pressure = document.getElementById("pressure");
+    let clouds = document.getElementById("clouds");
+
+    let isNight = false;
+
+    btn.onclick = function () {
+      if (isNight == false) {
+        isNight = true;
+        card.classList.add("night");
+        btn.innerText = "Գիշեր";
+        temp.innerText = "-14°C";
+        desc.innerText = "Պարզ գիշեր";
+        feels.innerText = "Զգացվում է որպես -20°C";
+        icon.innerText = "🌙";
+        humidity.innerText = "89%";
+        wind.innerText = "2.40 մ/վ";
+        pressure.innerText = "766.00 մմՍՍ";
+        clouds.innerText = "25%";
+      } else {
+        isNight = false;
+        card.classList.remove("night");
+        btn.innerText = "Ցերեկ";
+        temp.innerText = "-10°C";
+        desc.innerText = "Ցրված ամպեր";
+        feels.innerText = "Զգացվում է որպես -16°C";
+        icon.innerText = "☁️";
+        humidity.innerText = "86%";
+        wind.innerText = "3.13 մ/վ";
+        pressure.innerText = "764.25 մմՍՍ";
+        clouds.innerText = "40%";
+      }
+    };
+  </script>
+
+</body>
+</html>
